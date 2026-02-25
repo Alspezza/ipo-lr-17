@@ -1,5 +1,5 @@
 from django.apps import AppConfig
 
 
-class FotikConfig(AppConfig):
-    name = 'fotik'
+class PrilozhenieConfig(AppConfig):
+    name = 'prilozhenie'

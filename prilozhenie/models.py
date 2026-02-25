@@ -55,12 +55,21 @@ class Bucket(models.Model):
     def __str__(self):
         return f"Корзина пользователя{self.user.username}"
     
-    def cost_value():
-        pass
+    def cost_value(self):
+        total_cost = 0
+        try:
+            for elem in self.items.all():
+                total_cost += elem.cost_elem()
+            return total_cost
+        except Exception as e:
+            print(f"Ошибка подсчета цены товара: {e}")
+            return 0
+
+        
 
 
 class BucketElem(models.Model):
-    bucket = models.ForeignKey(Bucket,on_delete=models.CASCADE)
+    bucket = models.ForeignKey(Bucket,on_delete=models.CASCADE, related_name='items')
     product = models.ForeignKey(Product,on_delete=models.CASCADE)
     amount = models.PositiveIntegerField()
     

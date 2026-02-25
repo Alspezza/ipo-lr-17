@@ -1,24 +1,9 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from models import Product
 
-def home(request):
-    return HttpResponse('''
-<a>Главная страница</a>
-<li>
-            <a href="http://127.0.0.1:8000/fotera/">О сайте</a>
-</li>
-<li>
-            <a href="http://127.0.0.1:8000/author/">Об авторе</a>
-</li>
-''')
+def product_list(request):
+    products = Product.objects.all()
+    return render(request, 'products.html', {'products': products})
 
-def author(request):
-    return HttpResponse('''
-<p><strong>Имя:</strong> Специан Захар Александрович</p>
-        <p>програмист да все дела 16yo красава</p>
-        <p style="color: #888;">// Это всё</p>''')
 
-def fotera(request):
-    return HttpResponse('''
-<a>Fotera - интернет магазин фотоаппаратов и другой фототехники(возможно скам)<a/>
-<a href="https://fotera.by/">Ссылка на оригинальный сайт</a>''')
